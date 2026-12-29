@@ -17,7 +17,9 @@ def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as handle:
+    # Write the stamped text exactly as returned: no trailing newline is
+        # added, so the entry the judge reads is the site's text word for word.
+        with open(path, "w", encoding="utf-8", newline="") as handle:
         handle.write(ENTRY)
     os.chmod(path, 0o644)
 
